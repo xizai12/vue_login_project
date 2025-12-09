@@ -1,18 +1,22 @@
 <template>
   <div class="home">
-    <h1>欢迎来到Vue登录系统</h1>
-
-    <!-- 条件渲染：根据登录状态显示不同内容 -->
-    <div v-if="!isLogin" class="not-logged-in">
-      <!-- 状态2：未登录时显示 -->
-      <p>您尚未登录，请先登录</p>
-      <el-button type="primary" @click="goToLogin">登录</el-button>
+    <div class="nav-bar">
+      <span class="nav-link active">Home</span> |
+      <span class="nav-link">About</span> |
+      <span class="nav-link" @click="goToLogin">Login</span>
     </div>
 
-    <div v-else class="logged-in">
-      <!-- 状态1：已登录时显示 -->
-      <p>欢迎回来！您已成功登录</p>
-      <el-button type="danger" @click="handleLogout">退出登录</el-button>
+    <div class="status-section">
+      <div v-if="isLogin" class="status-box">
+        <h3 class="status-title">状态1</h3>
+        <p>已经登录!</p>
+      </div>
+
+      <div v-else class="status-box">
+        <h3 class="status-title">状态2</h3>
+        <p>尚未登录，请前往登录页<span class="login-link" @click="goToLogin">Login</span></p>
+        <p class="status-detail">(点击上方的 login 都可以跳转)</p>
+      </div>
     </div>
   </div>
 </template>
@@ -51,43 +55,66 @@ export default {
 
 <style scoped>
 .home {
-  padding: 40px 20px;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.nav-bar {
+  color: #41b883;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.nav-link {
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.nav-link.active {
+  font-weight: bold;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.button-area {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.status-section {
+  margin-top: 40px;
+}
+
+.status-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
   text-align: center;
 }
 
-h1 {
-  color: #409eff;
-  margin-bottom: 40px;
+.status-title {
+  color: #ff6b35;
+  font-size: 18px;
+  margin-bottom: 15px;
 }
 
-.not-logged-in, .logged-in {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+.status-detail {
+  color: #666;
+  font-size: 12px;
+  margin-top: 10px;
 }
 
-.not-logged-in {
-  background-color: #fef0f0;
-  border: 1px solid #fbc4c4;
+.login-link {
+  color: #41b883;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.logged-in {
-  background-color: #f0f9ff;
-  border: 1px solid #c6f6d5;
-}
-
-p {
-  font-size: 16px;
-  margin-bottom: 20px;
-}
-
-.not-logged-in p {
-  color: #f56c6c;
-}
-
-.logged-in p {
-  color: #67c23a;
+.login-link:hover {
+  text-decoration: underline;
 }
 </style>
