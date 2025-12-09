@@ -6,6 +6,11 @@
       <span class="nav-link" @click="goToLogin">Login</span>
     </div>
 
+    <div class="button-area">
+      <el-button v-if="!isLogin" type="primary" @click="goToLogin">登录</el-button>
+      <el-button v-else @click="handleLogout">退出登录</el-button>
+    </div>
+
     <div class="status-section">
       <div v-if="isLogin" class="status-box">
         <h3 class="status-title">状态1</h3>
